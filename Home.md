@@ -4,14 +4,16 @@ This Wiki describes the firmware in the folder Loco_01.  The other projects are 
 
 This software was intended to test the animations at the wagons as well as the entire setup with a MQTT-Broker. The definitions of the topics and the data transported in the payload is as simple as possible. We just use 2 Bytes in the payload called portA and portB according to the PCF8575 device used in some wagons.
 
-
 This is a first version of a firmware on the ESP32, to fullfill the follwoing requirement:
 
 - accept some commands from a MQTT-Server
 - start and stop animations on different wagons of the train by MQTT-commands
 
-The devices PCF8575 are just port expanders with no processing capabilities. So any animations must run on the ESP controlling these devices.
-To keep the code readable, we build a kind of a frame work, where the different animations can be put in own classes derived from the basic animation class TAnimationBasic. Due to the PCF8575, there are two bytes available named _portA and _portB. These two bytes are transfered to the desired I2C device, so set the bits in this two byte accordingly.
+### MQTT Broker
+Any available MQTT broker should do the job. We test this with Mosquitto on Ubuntu (michael.tuxcity.de) and the public version of broker.emqx.io.
+
+### Animations
+The devices PCF8575 are just port expanders with no processing capabilities. So any animations using this devices must run on the ESP controlling these devices. To keep the code readable, we build some kind of a framework, where the different animations can be put in own classes derived from the basic animation class TAnimationBasic. Due to the PCF8575, there are two bytes available named **_portA** and **_portB**. These two bytes are transfered to the desired I2C device, so set the bits in this two byte accordingly.
 
 
 ![Testbed architecture overview](https://github.com/T4EU-Rev4/loco/blob/main/Loco_01/Testbed.PNG)
