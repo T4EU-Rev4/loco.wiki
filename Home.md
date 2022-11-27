@@ -14,7 +14,7 @@ Any available MQTT broker should do the job. We test this with Mosquitto on Ubun
 
 ![Testbed architecture overview](https://github.com/T4EU-Rev4/loco/blob/main/Loco_01/Testbed.PNG)
 
-Every location has some wagons aof the train maybe with a loco. The loco ist the place, where zhe ESP resides. If there is no loco, the ESP will be placed in one of the wagons.
+Every location has some wagons of the train maybe with a loco. The loco ist the place, where the ESP resides. If there is no loco, the ESP will be placed in one of the wagons.
 
 Every wagon in the train is built by an other nation so it makes senso to adress the wagons in the train also by the two letter country code. In Germany, for example, we have a wagon from Denmark, so the adress of this wagis is DK
 
