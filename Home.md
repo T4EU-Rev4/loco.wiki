@@ -9,7 +9,7 @@ This is a first version of a firmware on the ESP32, to fullfill the follwoing re
 - accept some commands from a MQTT-Server
 - start and stop animations on different wagons of the train by MQTT-commands
 
-MQTT Broker
+### MQTT Broker
 Any available MQTT broker should do the job. We test this with Mosquitto on Ubuntu (michael.tuxcity.de) and the public version of broker.emqx.io.
 
 ![Testbed architecture overview](https://github.com/T4EU-Rev4/loco/blob/main/Loco_01/Testbed.PNG)
@@ -22,7 +22,27 @@ Our train looks like this
 
 ![Example for a train](https://github.com/T4EU-Rev4/loco/blob/main/Loco_01/Train.PNG)
 
-Animations
+So a message adressed to the wagon from Italy in the showcase located in Germany should be adressed like:   
+`T4EU/DE/IT`
+
+The payload can be the 2 octetts according to the two bytes of the PCF8575 port expander, seperated by a semicolon.  
+Example:  `1;7`
+To keep things a simple as possible, there is no special ancoding like json, xml or other, just plain ASCII.  
+**Note:**  A maximum of 8 wagons can use this port expander, because there are no more adresses available on the I2C-Bus for these device. All other wagons should use a microcontroller, where this problem does not exist.  
+
+After receiving a message, the firmware translates the 2-letter-countrycode into a 16bit value by this rule:
+(ASCII-Code of the first letter << 8) || (ASCII-Code of the second letter)
+This code is stored in the variable wagon.
+
+Inside the code, there is a mapping wagon -> I2C bus adress. This assignment is individual for each showcase and will normally not change after setup.
+
+You can find an change this assignment in the file wagon.cpp. The structure TWagon keeps track of this.
+
+
+
+
+
+### Animations
 The devices PCF8575 are just port expanders with no processing capabilities. So any animations using this devices must run on the ESP controlling these devices. To keep the code readable, we build some kind of a framework, where the different animations can be put in own classes derived from the basic animation class TAnimationBasic. Due to the PCF8575, there are two bytes available named `_portA` and `_portB`. These two bytes are transfered to the desired I2C device, so set the bits in this two byte accordingly.
 
 
