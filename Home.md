@@ -16,28 +16,38 @@ Any available MQTT broker should do the job. We test this with Mosquitto on Ubun
 
 Every location has some wagons of the train maybe with a loco. The loco ist the place, where the ESP resides. If there is no loco, the ESP will be placed in one of the wagons.
 
-Every wagon in the train is built by an other nation so it makes senso to adress the wagons in the train also by the two letter country code. In Germany, for example, we have a wagon from Denmark, so the adress of this wagis is DK
+Every wagon in the train is built by an other nation so it makes sense to address the wagons in the train also by the two letter country code. In Germany, for example, we have a wagon from Denmark, so the adress of this wagons is DK.
 
 Our train looks like this
 
 ![Example for a train](https://github.com/T4EU-Rev4/loco/blob/main/Loco_01/Train.PNG)
 
-So a message adressed to the wagon from Italy in the showcase located in Germany should be adressed like:   
+A message adressed to the wagon from Italy in the showcase located in Germany should be adressed like:   
 `T4EU/DE/IT`
 
 The payload can be the 2 octetts according to the two bytes of the PCF8575 port expander, seperated by a semicolon.  
 Example:  `1;7`
+
 To keep things a simple as possible, there is no special ancoding like json, xml or other, just plain ASCII.  
 **Note:**  A maximum of 8 wagons can use this port expander, because there are no more adresses available on the I2C-Bus for these device. All other wagons should use a microcontroller, where this problem does not exist.  
 
 After receiving a message, the firmware translates the 2-letter-countrycode into a 16bit value by this rule:
-(ASCII-Code of the first letter << 8) || (ASCII-Code of the second letter)
-This code is stored in the variable wagon.
+`(ASCII-Code of the first letter << 8) || (ASCII-Code of the second letter)`
+This value is stored in the variable `wagon`.
 
-Inside the code, there is a mapping wagon -> I2C bus adress. This assignment is individual for each showcase and will normally not change after setup.
+Inside the code, there is a mapping `wagon` -> I2C bus adress. This assignment is individual for each showcase and will normally not change after setup. It is hard coded.  
 
-You can find an change this assignment in the file wagon.cpp. The structure TWagon keeps track of this.
+You can find an change this assignment in the file `wagon.cpp`. The structure `TWagon` keeps track of this.
 
+#### Meaning of the payload
+The two bytes are named _portA or cmd and _portB or val, separated by a semicolon like this:   1;30  
+where _portA or cmd is 1 and portB or val is 30.
+
+|cmd|val| Meaning |
+|---|---|---|
+| 1 | 0 | Start an animation at the adressed wagon. A value of 0 means no time limit. Animation will run until it is stopped.  Values in the range from 1..255 means the period of time in seconds for the animation to run. |
+| 2 | n | no special meaning |
+| 3 | dc | Stop a running animation at the adressed wagon. Value is ignored an can be of any number. |
 
 
 
