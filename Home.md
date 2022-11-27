@@ -47,9 +47,18 @@ where `_portA` or `cmd` is `1` and `_portB` or `val` is `30` having the followin
 |---|---|---|
 | 1 | 0 | Start an animation at the adressed wagon.  The method `start( val )` is called.   A value of 0 means no time limit. Animation will run until it is stopped.  Values in the range from 1..255 means the period of time in seconds for the animation to run. |
 | 3 | dc | Stop a running animation at the adressed wagon.  The method `stop()`is called.   Value is ignored an can be of any number. |
-| 0,2,4..255| 0.255 | All the other values are given to the method command( cmd, val ) of the animation. The microcontroller there is responsible for the interpretation of these values. |
+| 0,2,4..255| 0.255 | All the other values are given to the method `command( cmd, val )` of the animation. The microcontroller there is responsible for the interpretation of these values. |
 
 ![Classes overview](https://github.com/T4EU-Rev4/loco/blob/main/Loco_01/Main_Classes.PNG)
+
+Already 3 simple animations for a PCF8575, fully equipped with 16 Leds are already available.  
+
+|TAnimationUpDown | PortA count up from 0..255 while PortB counts down. |
+|TAnimationBlink | High nibble is set to 1, low nibble is set to 0. Each call to `animate()'  will flip this so you will see the Leds blinking.|
+|TAnimationKnightRider | This animation creates one bit running trough all the 16 LEDs one after the other and all the way back.   Like the classic Knight Rider... |
+
+
+
 
 ### Animations
 The devices PCF8575 are just port expanders with no processing capabilities. So any animations using this devices must run on the ESP controlling these devices. To keep the code readable, we build some kind of a framework, where the different animations can be put in own classes derived from the basic animation class TAnimationBasic. Due to the PCF8575, there are two bytes available named `_portA` and `_portB`. These two bytes are transfered to the desired I2C device, so set the bits in this two byte accordingly.
