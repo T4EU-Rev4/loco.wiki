@@ -51,7 +51,7 @@ where `_portA` or `cmd` is `1` and `_portB` or `val` is `30` having the followin
 
 ![Classes overview](https://github.com/T4EU-Rev4/loco/blob/main/Loco_01/Main_Classes.PNG)
 
-Already 3 simple animations for a PCF8575, fully equipped with 16 Leds are already available.  
+Already 3 simple animations for a PCF8575, fully equipped with 16 Leds are available.  
 
 | Class | Behavior |
 |---|---|
