@@ -1,4 +1,7 @@
 Welcome to the loco wiki!   
+
+This Wiki describes the firmware in the folder Loco_01.  The other projects are more or less test programms.  
+
 This software was intended to test the animations at the wagons as well as the entire setup with a MQTT-Broker. The definitions of the topics and the data transported in the payload is as simple as possible. We just use 2 Bytes in the payload called portA and portB according to the PCF8575 device used in some wagons.
 
 
