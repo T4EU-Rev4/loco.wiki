@@ -28,7 +28,7 @@ A message adressed to the wagon from Italy in the showcase located in Germany sh
 The payload can be the 2 octetts according to the two bytes of the PCF8575 port expander, seperated by a semicolon.  
 Example:  `1;7`
 
-To keep things a simple as possible, there is no special ancoding like json, xml or other, just plain ASCII.  
+To keep things as simple as possible, there is no special encoding like json, xml or other, just plain ASCII.  
 **Note:**  A maximum of 8 wagons can use this port expander, because there are no more adresses available on the I2C-Bus for these device. All other wagons should use a microcontroller, where this problem does not exist.  
 
 After receiving a message, the firmware translates the 2-letter-countrycode into a 16bit value by this rule:
@@ -37,11 +37,11 @@ This value is stored in the variable `wagon`.
 
 Inside the code, there is a mapping `wagon` -> I2C bus adress. This assignment is individual for each showcase and will normally not change after setup. It is hard coded.  
 
-You can find an change this assignment in the file `wagon.cpp`. The structure `TWagon` keeps track of this.
+You can find and change this assignment in the file `wagon.cpp`. The structure `TWagon` keeps track of this.
 
 #### Meaning of the payload
-The two bytes are named _portA or cmd and _portB or val, separated by a semicolon like this:   1;30  
-where _portA or cmd is 1 and portB or val is 30.
+The two bytes are named `_portA` or `cmd` and `_portB` or `val`, separated by a semicolon like this:   `1;30`  
+where `_portA` or `cmd` is `1` and `_portB` or `val` is `30` have the following predefined meaning.
 
 |cmd|val| Meaning |
 |---|---|---|
