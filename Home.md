@@ -46,9 +46,8 @@ where _portA or cmd is 1 and portB or val is 30.
 |cmd|val| Meaning |
 |---|---|---|
 | 1 | 0 | Start an animation at the adressed wagon. A value of 0 means no time limit. Animation will run until it is stopped.  Values in the range from 1..255 means the period of time in seconds for the animation to run. |
-| 2 | n | no special meaning |
 | 3 | dc | Stop a running animation at the adressed wagon. Value is ignored an can be of any number. |
-
+| 0,2,4..255| 0.255 | All the other values are given to the method command( cmd, val ) of the animation. The microcontroller there is responsible for the interpretation of these values. |
 
 
 
