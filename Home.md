@@ -53,7 +53,8 @@ where `_portA` or `cmd` is `1` and `_portB` or `val` is `30` having the followin
 
 Already 3 simple animations for a PCF8575, fully equipped with 16 Leds are already available.  
 
-
+| Class | Behavior |
+|---|---|
 | TAnimationUpDown | PortA count up from 0..255 while PortB counts down. |
 | TAnimationBlink | High nibble is set to 1, low nibble is set to 0. Each call to `animate()'  will flip this so you will see the Leds blinking. |
 | TAnimationKnightRider | This animation creates one bit running trough all the 16 LEDs one after the other and all the way back.   Like the classic Knight Rider... |
