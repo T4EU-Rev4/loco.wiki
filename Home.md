@@ -1,5 +1,5 @@
-Welcome to the loco wiki! \\
-Firmware for the loco
+Welcome to the loco wiki!   
+This software was intended to test the animations at the wagons as well as the entire setup with a MQTT-Broker. The definitions of the topics and the data transported in the payload is as simple as possible. We just use 2 Bytes in the payload called portA and portB according to the PCF8575 device used in some wagons.
 
 
 This is a first version of a firmware on the ESP32, to fullfill the follwoing requirement:
