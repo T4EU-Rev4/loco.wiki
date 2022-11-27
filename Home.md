@@ -20,6 +20,7 @@ Every wagon in the train is built by an other nation so it makes senso to adress
 
 Our train looks like this
 
+![Example for a train](https://github.com/T4EU-Rev4/loco/blob/main/Loco_01/Train.PNG)
 
 Animations
 The devices PCF8575 are just port expanders with no processing capabilities. So any animations using this devices must run on the ESP controlling these devices. To keep the code readable, we build some kind of a framework, where the different animations can be put in own classes derived from the basic animation class TAnimationBasic. Due to the PCF8575, there are two bytes available named `_portA` and `_portB`. These two bytes are transfered to the desired I2C device, so set the bits in this two byte accordingly.
