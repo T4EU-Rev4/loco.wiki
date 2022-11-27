@@ -77,4 +77,3 @@ This is the place to clean up the animation, eg. stop motors, switch off any Led
 This method will do the whole job of animation. It is called every 100ms.    
 
 
-![main classes](./loco_01/Classes_Main.PNG)
